@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   skill-drift:
-    uses: projectbluefin/actions/.github/workflows/skill-drift-check.yml@4f9610973b53c5318e5ea35d089aa11afb70c744 # v1
+    uses: projectbluefin/actions/.github/workflows/skill-drift-check.yml@84098794cbdad50481b882d10769899f7986ee97 # v1
     with:
       code-paths: '["system_files/**", ".github/workflows/**", "Containerfile", "Justfile"]'
       skill-paths: '["AGENTS.md", "README.md", "docs/**", ".github/skills/**"]'
