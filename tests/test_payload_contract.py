@@ -210,6 +210,13 @@ class PayloadContractTests(unittest.TestCase):
 
         self.assertEqual(expected_default, default_tools)
         self.assertEqual(expected_ai, ai_tools)
+        self.assertTrue(
+            {
+                "whisper-cpp",
+                "joshyorko/tools/antigravity-cli",
+                "joshyorko/tools/buzz-linux",
+            }.isdisjoint(ai_entries)
+        )
         self.assertTrue(default_tools.isdisjoint(ai_tools))
         self.assertTrue((default_tools | ai_tools).isdisjoint(excluded))
 
