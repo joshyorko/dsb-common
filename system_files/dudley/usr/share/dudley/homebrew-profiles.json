@@ -11,10 +11,7 @@
       "rcc",
       "vscode-insiders-linux"
     ],
-    "ai": [
-      "antigravity-cli",
-      "buzz-linux"
-    ],
+    "ai": [],
     "manual": [
       "codex-desktop",
       "codex-desktop-linux-builder",
