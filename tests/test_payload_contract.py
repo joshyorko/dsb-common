@@ -526,6 +526,23 @@ INSTALLER
             recipe,
         )
 
+    def test_homebrew_update_uses_the_relocatable_prefix(self) -> None:
+        brew_path = b"/var/home/linuxbrew"
+        offenders = [
+            str(path.relative_to(ROOT))
+            for path in SYSTEM_FILES.rglob("*")
+            if path.is_file() and brew_path in path.read_bytes()
+        ]
+        self.assertEqual([], offenders)
+
+        recipe = (
+            DUDLEY_SYSTEM_FILES / "usr/share/ublue-os/just/update.just"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "/home/linuxbrew/.linuxbrew/bin/brew upgrade",
+            recipe,
+        )
+
     def test_bluefin_install_includes_current_payload(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)
