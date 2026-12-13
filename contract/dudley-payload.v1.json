@@ -209,7 +209,7 @@
       "source": "system_files/dudley/usr/share/ublue-os/just/update.just",
       "target": "/usr/share/ublue-os/just/update.just",
       "kind": "config",
-      "selectors": ["bluefin", "fedora-family", "runtime-user"]
+      "selectors": ["bluefin"]
     },
     {
       "source": "system_files/dudley/usr/share/ublue-os/user-setup.hooks.d/12-dudley-desktop-parity.sh",

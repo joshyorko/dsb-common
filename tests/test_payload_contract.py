@@ -550,6 +550,35 @@ INSTALLER
             recipe,
         )
 
+    @unittest.skipUnless(shutil.which("just"), "just is required to inspect recipes")
+    def test_update_recipe_precedence(self) -> None:
+        for profile in ("bluefin", "dakota"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as tmp:
+                recipes = Path(tmp) / "usr/share/ublue-os/just"
+                recipes.mkdir(parents=True)
+                update = recipes / "update.just"
+                upstream = "alias upgrade := update\nupdate:\n    @echo upstream-composefs\n"
+                update.write_text(upstream)
+                entry = recipes / "00-entry.just"
+                entry.write_text('import "update.just"\nimport "60-custom.just"\n')
+                subprocess.run(
+                    [sys.executable, str(INSTALLER), "--profile", profile, "--dest", tmp],
+                    check=True,
+                )
+
+                def show(name: str) -> str:
+                    return subprocess.check_output(
+                        ["just", "--justfile", str(entry), "--show", name], text=True
+                    )
+
+                if profile == "dakota":
+                    self.assertEqual(update.read_text(), upstream)
+                    self.assertIn("upstream-composefs", show("update"))
+                else:
+                    self.assertIn("LockLayering", show("update"))
+                self.assertIn("uupd.timer", show("toggle-updates"))
+                self.assertIn("toggle-updates", show("auto-update"))
+
     def test_bluefin_install_includes_current_payload(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp)

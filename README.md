@@ -40,11 +40,15 @@ Dudley-opinionated content that should follow the Dudley flavor across consuming
 - `usr/share/ublue-os/homebrew/dudley-*.Brewfile`
 - `usr/share/dudley/homebrew-profiles.json`
 - `usr/share/ublue-os/just/60-dudley.just`
-- `usr/share/ublue-os/just/update.just`
+- `usr/share/ublue-os/just/update.just` (Bluefin Stable and NVIDIA only)
 - `usr/share/dudley/terminal-contract.json` and native terminal adapters
 - `usr/share/ublue-os/user-setup.hooks.d/15-dudley-bazaar-launcher.sh`
 - `usr/share/ublue-os/user-setup.hooks.d/20-dudley-vscode-extensions.sh`
 - `usr/share/ublue-os/vscode-extensions.list`
+
+Dakota keeps its upstream composefs-aware `update` and `upgrade`. Both profiles
+get `toggle-updates` and `auto-update` from `60-dudley.just`. Dakota consumers
+must use the profile installer without copying the raw recipe directories over it.
 
 The MOTD payload supplies uWelcome configuration, uMotd tags, and Bash/Zsh and
 Fish login hooks. Bluefin uses the shared command surface; Dakota selects its
