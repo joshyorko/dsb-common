@@ -13,7 +13,7 @@ jobs:
       packages: write
     steps:
       - name: Delete images older than 90 days
-        uses: projectbluefin/actions/bootc-build/ghcr-cleanup@9321aa123564f5784421d50c1943f800c6068383 # v1
+        uses: projectbluefin/actions/bootc-build/ghcr-cleanup@2f40f3dda373b587d2615ad56758c56d573271f9 # v1
         with:
           packages: dsb-common
           older-than: 90 days
